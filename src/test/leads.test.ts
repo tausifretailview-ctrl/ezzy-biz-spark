@@ -21,14 +21,14 @@ describe("whatsAppChatUrl", () => {
 
   it("opens the WhatsApp app on Android, with wa.me as the fallback", () => {
     const url = whatsAppChatUrl("android", text);
-    expect(url.startsWith("intent://send?phone=918424034844&text=Hi%20Ezzy%20ERP%0AName%3A%20Asha%20%26%20Co#Intent;scheme=whatsapp;")).toBe(true);
-    expect(url).toContain(`S.browser_fallback_url=${encodeURIComponent("https://wa.me/918424034844?text=")}`);
+    expect(url.startsWith("intent://send?phone=919527465086&text=Hi%20Ezzy%20ERP%0AName%3A%20Asha%20%26%20Co#Intent;scheme=whatsapp;")).toBe(true);
+    expect(url).toContain(`S.browser_fallback_url=${encodeURIComponent("https://wa.me/919527465086?text=")}`);
     expect(url.endsWith(";end")).toBe(true);
   });
 
   it("uses wa.me on iPhone and WhatsApp Web's chat on computers", () => {
-    expect(whatsAppChatUrl("mobile", text)).toBe(`https://wa.me/918424034844?text=${encodeURIComponent(text)}`);
-    expect(whatsAppChatUrl("desktop", text)).toBe(`https://web.whatsapp.com/send?phone=918424034844&text=${encodeURIComponent(text)}`);
+    expect(whatsAppChatUrl("mobile", text)).toBe(`https://wa.me/919527465086?text=${encodeURIComponent(text)}`);
+    expect(whatsAppChatUrl("desktop", text)).toBe(`https://web.whatsapp.com/send?phone=919527465086&text=${encodeURIComponent(text)}`);
   });
 });
 

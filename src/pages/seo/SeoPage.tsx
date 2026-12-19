@@ -42,7 +42,7 @@ function jsonLd(page: SeoPageData) {
         name: "Ezzy ERP",
         legalName: "Adtech ERP Solutions",
         url: `${SITE}/`,
-        telephone: "+91-8424034844",
+        telephone: "+91-9527465086",
         email: MAIL,
       },
       {

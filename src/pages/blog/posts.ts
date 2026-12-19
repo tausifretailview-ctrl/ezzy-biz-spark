@@ -760,7 +760,7 @@ export const BLOG_POSTS: BlogPost[] = [
       ["Which is the best billing software for a garment shop in India?", "The best one handles size and colour stock, prints barcode tags from the purchase bill, applies the right GST per piece and handles exchanges. Garment-focused software such as Ezzy ERP does all four; basic billing apps usually need workarounds."],
       ["Is Tally enough for a garment shop?", "Tally is excellent for accounts and GST returns, but most garment shops use separate billing software at the counter for size-wise stock, tags and fast billing, and export the data to Tally."],
       ["Can I use free billing software for a clothing shop?", "Yes, for a small shop that prints a few bills a day. Once you hold stock in many sizes and colours or print barcode tags, garment billing software saves time and stock mistakes."],
-      ["Does Ezzy ERP give a free demo?", "Yes. Book on the website or call or WhatsApp +91 84240 34844, and we show the billing screen with your own products and labels."],
+      ["Does Ezzy ERP give a free demo?", "Yes. Book on the website or call or WhatsApp +91 95274 65086, and we show the billing screen with your own products and labels."],
     ],
     related: ["/garment-shop-billing-software", "/billing-software-for-small-business"],
   },

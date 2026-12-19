@@ -263,12 +263,12 @@ const JSON_LD = {
       logo: `${SITE}/app-icon.png`,
       image: `${SITE}/og-image.jpg`,
       email: MAIL,
-      telephone: "+91-8424034844",
+      telephone: "+91-9527465086",
       address: { "@type": "PostalAddress", streetAddress: STREET, addressLocality: "Navi Mumbai", addressRegion: "Maharashtra", postalCode: "400709", addressCountry: "IN" },
       hasMap: GOOGLE_PROFILE,
       // Based in India, sold worldwide (owner, 2026-11-24).
       areaServed: "Worldwide",
-      contactPoint: [{ "@type": "ContactPoint", telephone: "+91-8424034844", contactType: "sales", availableLanguage: ["English", "Hindi", "Marathi"] }],
+      contactPoint: [{ "@type": "ContactPoint", telephone: "+91-9527465086", contactType: "sales", availableLanguage: ["English", "Hindi", "Marathi"] }],
     },
     {
       "@type": "WebSite",
