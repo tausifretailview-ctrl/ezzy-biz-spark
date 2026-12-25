@@ -18,7 +18,8 @@
 - [Wholesale billing software](https://ezzyerp.in/wholesale-billing-software): sale orders, delivery challans, party rates, ledgers and a field sales app.
 - [Retail inventory management software](https://ezzyerp.in/retail-inventory-management-software): live stock by size and colour, barcodes, reorder and dead stock reports.
 - [Billing software for manufacturers](https://ezzyerp.in/billing-software-for-manufacturers): quotation, sale order, challan, GST invoice with e-invoice, e-way bill, GSTR-1 file, warehouse stock, accounts and assets for manufacturers and industrial units.
-- [E-invoice software](https://ezzyerp.in/e-invoice-software): generate GST e-invoice IRN and signed QR code from the sale bill, cancel IRN, e-invoice report.
+- [E-way bill software](https://ezzyerp.in/e-way-bill-software): the e-way bill made from the saved sale bill, challan, purchase return or godown transfer, with or without e-invoice; change vehicle, extend, cancel, print and expiry alerts, without logging in to the portal. For wholesalers, distributors and manufacturers.
+- [E-invoice software](https://ezzyerp.in/e-invoice-software): generate GST e-invoice IRN and signed QR code from the sale bill, credit notes, debit notes, export and SEZ bills; cancel IRN, e-invoice report, and the e-way bill from the IRN.
 - [Garment manufacturing software](https://ezzyerp.in/garment-manufacturing-software): design cards with fabric per piece, fabric stock in metres, production lots, stages and job workers.
 - [Billing software in Navi Mumbai](https://ezzyerp.in/billing-software-navi-mumbai): on-site setup and support in Navi Mumbai, Thane and Mumbai.
 - [Mobile shop billing software](https://ezzyerp.in/mobile-shop-billing-software): IMEI and serial number tracking, EMI and mixed payments, for mobile and electronics stores.

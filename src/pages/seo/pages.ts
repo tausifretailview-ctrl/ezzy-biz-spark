@@ -6,6 +6,7 @@
  * no client names, no numbers that the landing page does not already state. */
 
 import { PHONE } from "../site";
+import { EWAY_BILL_REEL, type ReelData } from "../reels";
 
 export type SeoSection = {
   h2: string;
@@ -14,6 +15,10 @@ export type SeoSection = {
   shot?: [file: string, alt: string];
   /** Phone screenshots (public/landing/app-*.jpg) shown side by side under the section. */
   phones?: [file: string, alt: string][];
+  /** A short video under the section (see ../reels.ts). */
+  reel?: ReelData;
+  /** A poster or other upright image under the section: a JPG in public/landing with a WebP beside it. */
+  poster?: { file: string; alt: string; width: number; height: number };
 };
 
 export type SeoPageData = {
@@ -26,6 +31,8 @@ export type SeoPageData = {
   h1: string;
   intro: string[];
   heroShot: [file: string, alt: string];
+  /** Shown in the hero in place of the screenshot. heroShot stays the page's image in the schema. */
+  reel?: ReelData;
   sections: SeoSection[];
   faqs: [q: string, a: string][];
   /** Value preselected in the demo form's "What do you sell?" field. */
@@ -295,7 +302,7 @@ export const SEO_PAGES: SeoPageData[] = [
     path: "/wholesale-billing-software",
     label: "Wholesale billing software",
     title: "Wholesale Billing Software: Orders, Challans, Party Rates & GST",
-    description: "Billing software for wholesalers and distributors in India: sale orders, delivery challans, party-wise rates, customer ledgers, GST, WhatsApp statements and a field sales app.",
+    description: "Billing software for wholesalers and distributors in India: sale orders, challans, party-wise rates, ledgers, GST, e-way bill from the bill and a field sales app.",
     eyebrow: "Wholesale · Distribution",
     h1: "Wholesale billing software for traders and distributors",
     intro: [
@@ -315,6 +322,19 @@ export const SEO_PAGES: SeoPageData[] = [
           ["GST and accounts", "GST register, trial balance, ledgers, P&L and Tally export, ready for your CA."],
         ],
         shot: ["shot-customers.jpg", "Ezzy ERP customer list with balances and lifetime sale"],
+      },
+      {
+        h2: "E-way bill from the sale bill, for every dispatch",
+        paras: [
+          "Goods that leave by transport need an e-way bill. Ezzy ERP makes it from the saved sale bill or challan, so nobody logs in to the portal and types the party, HSN and value again.",
+        ],
+        points: [
+          ["One step from the bill", "Add the vehicle or transporter and press E-Way Bill. The number and validity are saved on the bill."],
+          ["Vehicle change and extension", "Change the vehicle after a breakdown, or extend the validity when the goods are late."],
+          ["Cancel and print", "Cancel a wrong e-way bill within 24 hours, and print it on A4 for the driver."],
+          ["Alerts", "See which e-way bills expire soon and which still have no vehicle."],
+        ],
+        reel: EWAY_BILL_REEL,
       },
       {
         h2: "A field sales app for your salesmen",
@@ -343,11 +363,13 @@ export const SEO_PAGES: SeoPageData[] = [
       ["What is the best billing software for a wholesale business?", "Pick software that handles sale orders, delivery challans, party-wise rates and customer ledgers along with GST, not just invoices. Ezzy ERP does all of this, with WhatsApp statements and a field sales app."],
       ["Can I give different rates to different customers?", "Yes. When you bill a party, Ezzy ERP shows the rate you last sold that item to them at, so each buyer keeps their usual price."],
       ["Can I make a delivery challan and bill it later?", "Yes. Send goods on a delivery challan and convert it into an invoice when you bill, without re-entering the items."],
+      ["Can I make e-way bills from the software?", "Yes. The e-way bill is made from the saved sale bill or challan. You can change the vehicle, extend the validity, cancel and print it without logging in to the portal."],
       ["Can my salesmen take orders on a phone?", "Yes. The Android field sales app takes orders and collections, works offline, and syncs later."],
       ["Can I run retail and wholesale together?", "Yes. The same login handles counter billing and wholesale orders, and you can switch between firms and branches, each with its own books."],
       DEMO_FAQ,
     ],
     trade: "Wholesale / distribution",
+    guides: ["/blog/e-way-bill-rules-2026", "/blog/e-invoice-limit-2026"],
   },
   {
     path: "/retail-inventory-management-software",
@@ -424,9 +446,16 @@ export const SEO_PAGES: SeoPageData[] = [
           ["GST invoices with e-invoice", "Generate the e-invoice IRN and signed QR code from the sale bill, and print them on the invoice. Cancel an IRN from the same screen when needed."],
           ["Purchase orders and purchase bills", "Order raw material and goods from suppliers, then receive them on a purchase bill that adds stock."],
           ["Party ledgers and outstanding", "Customer and supplier balances, advances, credit notes and bill-by-bill settlement, with statements and reminders on WhatsApp."],
-          ["E-way bill", "Make the e-way bill for goods you dispatch, along with the GST invoice and e-invoice."],
+          ["E-way bill from the bill", "Make the e-way bill from the sale bill or its e-invoice, then change the vehicle, extend, cancel or print it, without logging in to the portal."],
         ],
         shot: ["shot-gl.jpg", "Ezzy ERP general ledger with debit, credit and running balance"],
+      },
+      {
+        h2: "Watch: the e-way bill, straight from the sale bill",
+        paras: [
+          "Thirty seconds on how a dispatch leaves with its e-way bill: made from the saved bill, with the vehicle changed, the validity extended, or the e-way bill cancelled and printed from the same screen. Challans for job work and godown transfers work the same way.",
+        ],
+        reel: EWAY_BILL_REEL,
       },
       {
         h2: "GST returns and accounts, ready for your CA",
@@ -439,7 +468,7 @@ export const SEO_PAGES: SeoPageData[] = [
         h2: "Stock, warehouses and assets",
         points: [
           ["Live stock", "Purchases add stock, challans and sales reduce it, and you see stock by item at any time, with low-stock and reorder reports."],
-          ["Warehouse management", "Keep stock in more than one warehouse or godown, see stock warehouse-wise, and move stock between them."],
+          ["Warehouse management", "Keep stock in more than one warehouse or godown, see stock warehouse-wise, and move stock between them, with an e-way bill for the transfer when it needs one."],
           ["More than one unit or branch", "Run each unit or branch with its own stock and books on one login, and transfer stock between them."],
           ["Asset management", "Keep a register of your machines, vehicles and other fixed assets alongside your accounts."],
           ["Staff rights", "Give every staff member only the menus they need, with an audit log and a recycle bin for deleted entries."],
@@ -459,7 +488,7 @@ export const SEO_PAGES: SeoPageData[] = [
       ["Does Ezzy ERP generate e-invoices?", "Yes. You can generate the e-invoice IRN and signed QR code from the sale bill and print them on the invoice, and cancel an IRN from the same screen."],
       ["Can it file my GST returns?", "Ezzy ERP prepares the GSTR-1 file to upload on the GST portal and shows the GSTR-3B figures. You or your CA then file on the portal, and you mark the return as filed in Ezzy ERP."],
       ["Can I manage more than one warehouse or godown?", "Yes. Keep stock in more than one warehouse or godown, see stock warehouse-wise and move stock between them. Each unit or branch can also run with its own books on one login."],
-      ["Does Ezzy ERP make e-way bills?", "Yes. You can make the e-way bill for goods you dispatch, along with the GST invoice and e-invoice."],
+      ["Does Ezzy ERP make e-way bills?", "Yes. The e-way bill is made from the sale bill or its e-invoice, and you can change the vehicle, extend the validity, cancel and print it from Ezzy ERP. Delivery challans for job work, purchase returns and godown transfers get their own e-way bills."],
       DEMO_FAQ,
     ],
     guides: ["/blog/e-invoice-limit-2026", "/blog/e-way-bill-rules-2026", "/blog/gst-changes-november-2026"],
@@ -469,7 +498,7 @@ export const SEO_PAGES: SeoPageData[] = [
     path: "/e-invoice-software",
     label: "E-invoice software",
     title: "E-Invoice Software for GST: Generate IRN & QR from Your Bill",
-    description: "GST e-invoice software for Indian businesses: generate IRN and signed QR code from the sale bill, print them on the invoice, cancel an IRN, and track e-invoices in a report.",
+    description: "GST e-invoice software: generate the IRN and signed QR code from the sale bill, credit note or debit note, cancel an IRN, and make the e-way bill from the same bill.",
     eyebrow: "GST e-invoicing",
     h1: "E-invoice software that generates the IRN from your bill",
     intro: [
@@ -486,8 +515,11 @@ export const SEO_PAGES: SeoPageData[] = [
           ["Print with the QR code", "The invoice prints with the IRN and the signed QR code, ready to hand over or send on WhatsApp."],
           ["Cancel when needed", "Cancel an IRN from the same screen, within the time the GST rules allow."],
           ["E-invoice report", "See which B2B bills have an IRN and which are still pending, so none is missed."],
+          ["Credit and debit notes", "Generate the IRN for credit notes and debit notes too, and cancel it when needed."],
+          ["Export and SEZ bills", "E-invoices for export and SEZ sale bills, with or without payment of tax."],
           ["Connection test", "Check your e-invoice login and connection before your first bill. We help you set it up."],
         ],
+        poster: { file: "poster-e-invoice.jpg", alt: "Ezzy ERP: e-invoice straight from the sale bill, with the IRN and signed QR code", width: 720, height: 760 },
       },
       {
         h2: "Who needs e-invoicing",
@@ -500,7 +532,7 @@ export const SEO_PAGES: SeoPageData[] = [
         h2: "More than an e-invoice tool",
         points: [
           ["Quotation to invoice", "Quotations, sale orders, delivery challans and GST invoices in one flow."],
-          ["E-way bill", "Make the e-way bill for goods you dispatch, from the same software."],
+          ["E-way bill from the IRN", "Make the e-way bill from the e-invoice in one step, then change the vehicle, extend, cancel or print it."],
           ["GST returns", "GSTR-1 file ready to upload on the GST portal, and GSTR-3B figures."],
           ["Stock and accounts", "Live stock, party ledgers, trial balance, P&L and Tally export."],
           ["WhatsApp", "Send the e-invoice, statements and payment reminders on WhatsApp."],
@@ -513,11 +545,87 @@ export const SEO_PAGES: SeoPageData[] = [
       ["Who has to generate e-invoices?", "Businesses whose aggregate turnover has crossed ₹5 crore in any financial year since 2017-18, for B2B sales, exports and credit or debit notes. Check with your CA for your business."],
       ["Can Ezzy ERP generate the IRN directly from my bill?", "Yes. You generate the e-invoice from the sale bill. The IRN, acknowledgement number and signed QR code are saved and printed on the invoice."],
       ["Can I cancel an e-invoice?", "Yes. You can cancel the IRN from Ezzy ERP within the time the GST rules allow, and then correct the bill."],
+      ["Can I generate e-invoices for credit notes and debit notes?", "Yes. Credit notes and debit notes get their own IRN from Ezzy ERP, and so do export and SEZ sale bills."],
+      ["Can I make the e-way bill from the e-invoice?", "Yes. Once the bill has an IRN, the e-way bill is made from it in one step. You can then change the vehicle, extend the validity, cancel or print it from Ezzy ERP."],
       ["Do I need a separate e-invoice software?", "No. E-invoicing is part of Ezzy ERP's billing, so the same bill updates stock, ledgers and GST reports."],
       DEMO_FAQ,
     ],
-    guides: ["/blog/e-invoice-limit-2026", "/blog/gst-changes-november-2026"],
+    guides: ["/blog/e-invoice-limit-2026", "/blog/e-way-bill-rules-2026", "/blog/gst-changes-november-2026"],
     trade: "Manufacturing / industrial",
+  },
+  {
+    path: "/e-way-bill-software",
+    label: "E-way bill software",
+    title: "E-Way Bill Software: E-Way Bill from the Sale Bill | Ezzy ERP",
+    description: "E-way bill software for wholesalers, distributors and manufacturers: make the e-way bill from the sale bill or challan, change vehicle, extend, cancel and print.",
+    eyebrow: "Wholesale · Distribution · Manufacturing",
+    h1: "E-way bill software that makes the e-way bill from your sale bill",
+    intro: [
+      "Every dispatch above the limit needs an e-way bill, and most businesses still make it the slow way: log in to the portal, type the GSTIN, address, HSN and value again, then the vehicle number. One wrong digit, and the truck is stopped on the road.",
+      "In Ezzy ERP the e-way bill is made from the bill you have already saved. Add the vehicle or the transporter, press E-Way Bill, and the number and validity come back onto the bill. No portal, and nothing typed twice.",
+    ],
+    heroShot: ["shot-accounts.jpg", "Ezzy ERP accounts screen with customer ledger, outstanding and net receivable"],
+    reel: EWAY_BILL_REEL,
+    sections: [
+      {
+        h2: "From the sale bill to the e-way bill",
+        points: [
+          ["Made from the saved bill", "The buyer's GSTIN and address, the HSN codes, quantity, value and tax come from the sale bill. You do not type them again."],
+          ["With or without e-invoice", "If the bill has an e-invoice, the e-way bill is made from its IRN. If you are below the e-invoice limit, it is made directly from the sale bill."],
+          ["Transport details in one window", "Road, rail, air or ship, with the vehicle number, the transporter and the LR or docket number."],
+          ["Distance and validity", "Enter the distance, or leave it blank for the portal to work it out from the PIN codes. The valid-until date and time are saved with the bill."],
+          ["Delivery at another address", "Send the goods to a site or godown that is not the buyer's billing address."],
+          ["Print for the driver", "Print the e-way bill on A4, with its number as a barcode and Part A and Part B, to travel with the goods."],
+        ],
+      },
+      {
+        h2: "After the truck leaves",
+        points: [
+          ["Change the vehicle", "Breakdown or transhipment on the way? Update the vehicle number (Part B) from the same screen, with the reason."],
+          ["Extend the validity", "When the goods will not reach in time, extend the e-way bill with the place the goods have reached and the distance left."],
+          ["Cancel a wrong e-way bill", "Cancel it within 24 hours of making it, with the reason, and make a correct one."],
+          ["Alerts before it lapses", "The sales screen shows which e-way bills expire soon, which have just lapsed and can still be extended, and which have no vehicle yet."],
+        ],
+        shot: ["shot-dashboard.jpg", "Ezzy ERP dashboard with sales, invoices, stock value and receivables"],
+      },
+      {
+        h2: "Not only for sale bills",
+        points: [
+          ["Delivery challans", "Goods sent for job work, for your own use or for another reason move on a challan, with their own e-way bill."],
+          ["Purchase returns", "Goods going back to the supplier get an e-way bill from the purchase return."],
+          ["Godown transfers", "Stock moved between your own godowns gets an e-way bill from the transfer entry."],
+        ],
+      },
+      {
+        h2: "For wholesalers, distributors and manufacturers",
+        points: [
+          ["Wholesalers", "Daily dispatches to retailers by transport, with the e-way bill made as soon as the bill is saved."],
+          ["Distributors", "Many bills a day to many parties: nothing retyped, and an alert before any e-way bill lapses on the road."],
+          ["Manufacturers and industrial units", "Invoice, e-invoice and e-way bill from one entry, and challans for goods sent to job workers."],
+          ["Traders with godowns", "Stock moved between godowns and branches, with the e-way bill from the transfer."],
+        ],
+      },
+      {
+        h2: "E-invoice and e-way bill from the same bill",
+        paras: [
+          "The sale bill that updates your stock, party ledger and GST reports also generates the e-invoice IRN with its signed QR code, and then the e-way bill. The invoice, the IRN and the e-way bill always carry the same value, HSN and GSTIN, because they come from one entry.",
+          "Any business can switch e-way bills on, with or without e-invoicing. We help you connect your e-way bill portal login to Ezzy ERP once, and after that your staff make e-way bills from the bill.",
+          "An e-way bill is needed when goods worth more than ₹50,000 move in one consignment, and some states use a higher limit within the state. Our guide to e-way bill rules, linked below, has the details.",
+        ],
+      },
+    ],
+    faqs: [
+      ["Can I generate an e-way bill directly from the sale bill?", "Yes. Ezzy ERP makes the e-way bill from the saved sale bill. The buyer, HSN codes, value and tax come from the bill, and you add the vehicle or transporter."],
+      ["Do I need e-invoicing to make e-way bills in Ezzy ERP?", "No. If the bill has an e-invoice, the e-way bill is made from its IRN. If you are below the e-invoice limit, the e-way bill is made directly from the sale bill."],
+      ["Can I change the vehicle number after the e-way bill is made?", "Yes. Update the vehicle (Part B) from the same screen, with the reason, for example a breakdown or transhipment."],
+      ["Can I extend or cancel an e-way bill from the software?", "Yes. Extend the validity in the window the rules allow, from 8 hours before to 8 hours after it expires, and cancel an e-way bill within 24 hours of making it."],
+      ["Can I make an e-way bill for a delivery challan or job work?", "Yes. Delivery challans, purchase returns and transfers between your own godowns each get their own e-way bill."],
+      ["Will it warn me before an e-way bill expires?", "Yes. The sales screen shows e-way bills that expire soon, those that have just lapsed and can still be extended, and those without a vehicle."],
+      ["Do I still need to log in to the e-way bill portal?", "Not for daily work. E-way bills are made, updated, extended, cancelled and printed from Ezzy ERP. Your portal login is needed once, to set up the connection."],
+      DEMO_FAQ,
+    ],
+    trade: "Wholesale / distribution",
+    guides: ["/blog/e-way-bill-rules-2026", "/blog/e-invoice-limit-2026", "/blog/gst-changes-november-2026"],
   },
   {
     path: "/garment-manufacturing-software",

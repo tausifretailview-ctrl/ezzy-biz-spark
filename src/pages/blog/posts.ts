@@ -6,6 +6,8 @@
  * names, and no claims about Ezzy ERP that the landing page does not make.
  * Tax facts must be ones a shop owner can check with their CA. */
 
+import { EWAY_BILL_REEL, type ReelData } from "../reels";
+
 export const BLOG_PATH = "/blog";
 export const BLOG_HEAD = {
   title: "Ezzy ERP Blog — GST, Barcode and Stock Guides for Indian Shops",
@@ -19,6 +21,8 @@ export type BlogBlock = {
   list?: string[];
   table?: { head: string[]; rows: string[][] };
   shot?: [file: string, alt: string];
+  /** A short video under the section (see ../reels.ts). */
+  reel?: ReelData;
   /** A short boxed note under the section. */
   note?: string;
 };
@@ -518,7 +522,7 @@ export const BLOG_POSTS: BlogPost[] = [
       ["Can an e-invoice be cancelled?", "Yes, within 24 hours of generating the IRN on the portal. After that, issue a credit note instead."],
       ["Can my billing software generate the IRN?", "Yes. Ezzy ERP generates the IRN and signed QR code from the sale bill and prints them on the invoice."],
     ],
-    related: ["/e-invoice-software", "/billing-software-for-manufacturers"],
+    related: ["/e-invoice-software", "/e-way-bill-software", "/billing-software-for-manufacturers"],
   },
   {
     path: "/blog/e-way-bill-rules-2026",
@@ -527,7 +531,7 @@ export const BLOG_POSTS: BlogPost[] = [
     description: "E-way bill limit in 2026: ₹50,000 between states, ₹1 lakh within Maharashtra, Delhi and Bihar. Plus validity by distance, the 180-day and 360-day rules, job work and common mistakes.",
     h1: "E-way bill limit and rules in 2026: state limits, validity, extension and common mistakes",
     published: "2026-11-08",
-    updated: "2026-11-20",
+    updated: "2026-12-25",
     readMinutes: 6,
     intro: [
       "Every manufacturer, wholesaler and distributor who dispatches goods by road deals with e-way bills. The rules have not changed much in 2026, but the limits introduced from 1 January 2025 still catch people out, and a truck stopped without a valid e-way bill can mean detained goods and a penalty.",
@@ -612,8 +616,10 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         h2: "Make e-way bills from the same bill",
         paras: [
-          "Typing the same invoice into the e-way bill portal is where mismatches start. With [Ezzy ERP for manufacturers](/billing-software-for-manufacturers) you make the e-way bill for goods you dispatch along with the GST invoice and e-invoice, from the same entry, so the value, HSN and GSTIN always match. Wholesalers get the same in [wholesale billing software](/wholesale-billing-software).",
+          "Typing the same invoice into the e-way bill portal is where mismatches start. [Ezzy ERP e-way bill software](/e-way-bill-software) makes the e-way bill from the saved sale bill, the challan or its e-invoice, so the value, HSN and GSTIN always match.",
+          "After the truck leaves, you change the vehicle, extend the validity, cancel or print the e-way bill from the same screen, and an alert shows the ones about to lapse. It is part of our software for [manufacturers](/billing-software-for-manufacturers) and [wholesalers](/wholesale-billing-software).",
         ],
+        reel: EWAY_BILL_REEL,
       },
     ],
     faqs: [
@@ -625,7 +631,7 @@ export const BLOG_POSTS: BlogPost[] = [
       ["How many times can an e-way bill be extended?", "It can be extended within 8 hours before or after expiry, up to a total of 360 days from when it was first generated."],
       ["Is an e-way bill needed for job work?", "Yes, for goods sent to a job worker in another state an e-way bill is needed whatever the value. Within the state, the normal limit applies."],
     ],
-    related: ["/billing-software-for-manufacturers", "/wholesale-billing-software"],
+    related: ["/e-way-bill-software", "/billing-software-for-manufacturers", "/wholesale-billing-software"],
   },
   {
     path: "/blog/wedding-season-sale-checklist-garment-shop",
