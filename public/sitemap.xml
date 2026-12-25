@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://ezzyerp.in/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://ezzyerp.in/og-image.jpg</image:loc></image:image>
@@ -34,7 +34,7 @@
   </url>
   <url>
     <loc>https://ezzyerp.in/wholesale-billing-software</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://ezzyerp.in/landing/shot-accounts.jpg</image:loc></image:image>
@@ -48,17 +48,32 @@
   </url>
   <url>
     <loc>https://ezzyerp.in/billing-software-for-manufacturers</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://ezzyerp.in/landing/shot-accounts.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://ezzyerp.in/e-invoice-software</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://ezzyerp.in/landing/shot-dashboard.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ezzyerp.in/e-way-bill-software</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://ezzyerp.in/landing/reel-eway-bill-poster.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://ezzyerp.in/landing/reel-eway-bill-poster.jpg</video:thumbnail_loc>
+      <video:title>E-way bill straight from the sale bill in Ezzy ERP</video:title>
+      <video:description>A 30-second video: Ezzy ERP makes the e-way bill from the saved sale bill, with no portal login and nothing typed twice, then changes the vehicle, extends the validity, cancels and prints from the sales screen.</video:description>
+      <video:content_loc>https://ezzyerp.in/landing/reel-eway-bill.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-25T00:00:00+05:30</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://ezzyerp.in/garment-manufacturing-software</loc>
@@ -236,7 +251,7 @@
   </url>
   <url>
     <loc>https://ezzyerp.in/blog/e-way-bill-rules-2026</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image><image:loc>https://ezzyerp.in/landing/shot-dashboard.jpg</image:loc></image:image>

@@ -5,6 +5,8 @@ import { SEO_PAGES } from "../seo/pages";
 import { Icon, SiteHeader, SiteFooter, Floats } from "../seo/SiteChrome";
 import { BLOG_PATH, BLOG_POSTS, type BlogPost } from "./posts";
 import GstCalculator from "./GstCalculator";
+import Reel from "../seo/Reel";
+import { reelSchema } from "../reels";
 
 /* ------------------------------------------------------------------ *
  * One blog article (e.g. /blog/gst-on-clothes-above-2500).
@@ -44,6 +46,7 @@ const longDate = (iso: string) =>
 
 function jsonLd(post: BlogPost) {
   const url = `${SITE}${post.path}`;
+  const postReel = post.body.find((block) => block.reel)?.reel;
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -77,6 +80,7 @@ function jsonLd(post: BlogPost) {
           { "@type": "ListItem", position: 3, name: post.label, item: url },
         ],
       },
+      ...(postReel ? [{ ...reelSchema(postReel), "@id": `${url}#video` }] : []),
       {
         "@type": "FAQPage",
         mainEntity: post.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
@@ -164,6 +168,11 @@ export default function BlogPostPage({ post }: { post: BlogPost }) {
                   <p style={{ margin: "22px 0 0", padding: "16px 20px", background: PALE, borderLeft: "4px solid #2563EB", borderRadius: 8, fontSize: 16.5, color: MUTED, maxWidth: "70ch" }}>
                     <Rich text={block.note} />
                   </p>
+                )}
+                {block.reel && (
+                  <div style={{ margin: "28px 0 0" }}>
+                    <Reel reel={block.reel} location={`${post.path}#${block.h2}`} />
+                  </div>
                 )}
                 {block.shot && (
                   <figure style={{ margin: "28px 0 0" }}>

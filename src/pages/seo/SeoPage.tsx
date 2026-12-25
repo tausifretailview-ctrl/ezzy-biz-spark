@@ -7,6 +7,8 @@ import {
 import { PRODUCT_PAGES, SERVICE_PAGES, type SeoPageData } from "./pages";
 import { Icon, SiteHeader, SiteFooter, Floats } from "./SiteChrome";
 import EnquiryForm from "./EnquiryForm";
+import Reel from "./Reel";
+import { reelSchema } from "../reels";
 import { BLOG_POSTS } from "../blog/posts";
 
 /* ------------------------------------------------------------------ *
@@ -33,6 +35,7 @@ function useHead(page: SeoPageData) {
 
 function jsonLd(page: SeoPageData) {
   const url = `${SITE}${page.path}`;
+  const pageReel = page.reel ?? page.sections.find((sec) => sec.reel)?.reel;
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -77,6 +80,7 @@ function jsonLd(page: SeoPageData) {
             areaServed: "Worldwide",
           }]
         : []),
+      ...(pageReel ? [{ ...reelSchema(pageReel), "@id": `${url}#video` }] : []),
       {
         "@type": "FAQPage",
         mainEntity: page.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
@@ -129,9 +133,15 @@ export default function SeoPage({ page }: { page: SeoPageData }) {
                   <a href={waLink(waText)} target="_blank" rel="noopener" className="ezl-btn-ghost" onClick={() => track("whatsapp_click", { location: page.path })}><Icon name="ph-whatsapp-logo" size={20} />WhatsApp {PHONE}</a>
                 </div>
               </div>
+              {page.reel ? (
+                <div style={{ display: "flex", justifyContent: "center" }}>
+                  <Reel reel={page.reel} location={`${page.path}#hero`} priority light />
+                </div>
+              ) : (
               <figure style={{ margin: 0 }}>
                 <img src={`${IMG}/${page.heroShot[0]}`} srcSet={webpSet(`${IMG}/${page.heroShot[0]}`)} sizes="(max-width: 820px) 92vw, 600px" width={1366} height={700} {...HIGH_PRIORITY} alt={page.heroShot[1]} style={{ width: "100%", height: "auto", display: "block", borderRadius: 12, boxShadow: "0 30px 70px rgba(0,0,0,.45)", border: "1px solid rgba(255,255,255,.14)" }} />
               </figure>
+              )}
             </div>
           </div>
         </section>
@@ -155,6 +165,19 @@ export default function SeoPage({ page }: { page: SeoPageData }) {
             {sec.shot && (
               <figure style={{ margin: "36px 0 0", maxWidth: 980 }}>
                 <img src={`${IMG}/${sec.shot[0]}`} srcSet={webpSet(`${IMG}/${sec.shot[0]}`)} sizes="(max-width: 1030px) 92vw, 980px" width={1366} height={700} alt={sec.shot[1]} loading="lazy" style={{ width: "100%", height: "auto", display: "block", borderRadius: 12, border: `1px solid ${LINE}` }} />
+              </figure>
+            )}
+            {sec.reel && (
+              <div style={{ margin: "36px 0 0" }}>
+                <Reel reel={sec.reel} location={`${page.path}#${sec.h2}`} />
+              </div>
+            )}
+            {sec.poster && (
+              <figure style={{ margin: "36px 0 0", maxWidth: 380 }}>
+                <picture>
+                  <source srcSet={`${IMG}/${sec.poster.file.replace(/\.jpg$/, ".webp")}`} type="image/webp" />
+                  <img src={`${IMG}/${sec.poster.file}`} width={sec.poster.width} height={sec.poster.height} alt={sec.poster.alt} loading="lazy" style={{ width: "100%", height: "auto", display: "block", borderRadius: 14, border: `1px solid ${LINE}` }} />
+                </picture>
               </figure>
             )}
             {sec.phones && (
