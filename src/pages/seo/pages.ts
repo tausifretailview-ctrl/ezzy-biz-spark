@@ -453,7 +453,7 @@ export const SEO_PAGES: SeoPageData[] = [
       {
         h2: "Watch: the e-way bill, straight from the sale bill",
         paras: [
-          "Thirty seconds on how a dispatch leaves with its e-way bill: made from the saved bill, with the vehicle changed, the validity extended, or the e-way bill cancelled and printed from the same screen. Challans for job work and godown transfers work the same way.",
+          "A short video on how a dispatch leaves with its e-way bill: made from the saved bill, with the vehicle changed, the validity extended, or the e-way bill cancelled and printed from the same screen. Challans for job work and godown transfers work the same way.",
         ],
         reel: EWAY_BILL_REEL,
       },
@@ -519,7 +519,7 @@ export const SEO_PAGES: SeoPageData[] = [
           ["Export and SEZ bills", "E-invoices for export and SEZ sale bills, with or without payment of tax."],
           ["Connection test", "Check your e-invoice login and connection before your first bill. We help you set it up."],
         ],
-        poster: { file: "poster-e-invoice.jpg", alt: "Ezzy ERP: e-invoice straight from the sale bill, with the IRN and signed QR code", width: 720, height: 760 },
+        poster: { file: "poster-e-invoice.jpg", alt: "Ezzy ERP: e-invoice straight from the sale bill, with the IRN and signed QR code. Call 84240 34844", width: 720, height: 886 },
       },
       {
         h2: "Who needs e-invoicing",
