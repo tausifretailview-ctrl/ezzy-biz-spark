@@ -2,8 +2,8 @@
  * landing page and the keyword pages under src/pages/seo/. */
 
 export const IMG = "/landing";
-export const PHONE = "+91 95274 65086";
-export const TEL = "tel:+919527465086";
+export const PHONE = "+91 84240 34844";
+export const TEL = "tel:+918424034844";
 export const MAIL = "sales@ezzyerp.in";
 export const SITE = "https://ezzyerp.in";
 // Same wording as the Google Business Profile, so search engines match the two.
