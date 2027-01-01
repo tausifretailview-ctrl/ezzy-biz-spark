@@ -12,6 +12,8 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.2";
  * - Every other action needs that token, and the server decides from it what the
  *   person may do: employees see and edit only their own reports, admins see all,
  *   and only admins delete reports, add employees, reset passwords or change masters.
+ * - No account can be created without an admin's login, also when the table is
+ *   empty. The first admin is put in the database by whoever owns the project.
  * - A session is checked against the account as it is now. Changing or resetting a
  *   password ends every session signed with the old one, and a removed account or a
  *   changed role takes effect at once.
@@ -20,7 +22,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.2";
  */
 
 /** Raise with every change to this file. */
-const VERSION = 3;
+const VERSION = 4;
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -168,28 +170,26 @@ Deno.serve(async (req) => {
     }
     const isAdmin = session?.role === "admin";
 
-    if (action === "register") {
-      // Only an admin adds employees. The very first account (empty table) may be created without one.
-      if (!isAdmin) {
-        const { count } = await db.from("work_report_users").select("id", { count: "exact", head: true });
-        if ((count ?? 1) > 0) return json({ error: "Only an admin can add employees" }, 403);
-      }
-      const { user_id, password, name, role, department } = body;
-      if (!user_id || !password || !name) return json({ error: "User ID, name, and password are required" }, 400);
-      const problem = passwordProblem(password);
-      if (problem) return json({ error: problem }, 400);
-      const { error } = await db.from("work_report_users").insert({
-        user_id, name, password_hash: await hashPassword(password),
-        role: role === "admin" ? "admin" : "employee", department: department || null,
-      });
-      if (error?.code === "23505") return json({ error: "User ID already exists" }, 409);
-      if (error) throw error;
-      return json({ success: true }, 201);
-    }
-
     if (!session) return json({ error: "Please log in again" }, 401);
 
     switch (action) {
+      case "register": {
+        // Only an admin adds employees. There is no exception for an empty table: an
+        // account that anyone could create there would be an admin nobody chose.
+        if (!isAdmin) return json({ error: "Only an admin can add employees" }, 403);
+        const { user_id, password, name, role, department } = body;
+        if (!user_id || !password || !name) return json({ error: "User ID, name, and password are required" }, 400);
+        const problem = passwordProblem(password);
+        if (problem) return json({ error: problem }, 400);
+        const { error } = await db.from("work_report_users").insert({
+          user_id, name, password_hash: await hashPassword(password),
+          role: role === "admin" ? "admin" : "employee", department: department || null,
+        });
+        if (error?.code === "23505") return json({ error: "User ID already exists" }, 409);
+        if (error) throw error;
+        return json({ success: true }, 201);
+      }
+
       case "list_reports": {
         const f = body.filters ?? {};
         let q = db.from("work_reports").select("*").order("report_date", { ascending: false });
@@ -275,7 +275,8 @@ Deno.serve(async (req) => {
       case "list_masters": {
         let q = db.from("wr_masters").select("*").order("sort_order").order("label");
         if (body.master_type) q = q.eq("master_type", body.master_type);
-        if (!body.include_inactive) q = q.eq("is_active", true);
+        // Switched-off options are for the admin's Masters screen only.
+        if (!isAdmin || !body.include_inactive) q = q.eq("is_active", true);
         const { data, error } = await q;
         if (error) throw error;
         return json({ data });
