@@ -1,8 +1,7 @@
 /* Short videos (reels) shown on the website.
  *
  * The files in public/landing are web copies of the reels as the owner made them: the whole
- * reel, 720px wide. A reel's end card may show 84240 34844 while the pages show the office
- * number from site.ts. Both are the business's numbers (see site.ts), so nothing is cut. */
+ * reel, 720px wide, end card and phone number included. */
 
 import { IMG, ORG_ID, SITE } from "./site";
 

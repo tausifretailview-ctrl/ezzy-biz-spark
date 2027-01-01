@@ -2,10 +2,11 @@
  * landing page and the keyword pages under src/pages/seo/. */
 
 export const IMG = "/landing";
-// The office number. The owner's own number, 84240 34844, appears in the reels and posters; both
-// are right (owner, 2026-12-26), so a creative that shows the other one is not a mistake.
-export const PHONE = "+91 95274 65086";
-export const TEL = "tel:+919527465086";
+// The number on the website since 2026-12-31 is the owner's own, 84240 34844, the same one the
+// reels and posters show. The office number is 95274 65086. Both are right (owner, 2026-12-26),
+// so a creative or an older page that shows the other one is not a mistake.
+export const PHONE = "+91 84240 34844";
+export const TEL = "tel:+918424034844";
 export const MAIL = "sales@ezzyerp.in";
 export const SITE = "https://ezzyerp.in";
 // Same wording as the Google Business Profile, so search engines match the two.
@@ -14,7 +15,7 @@ export const ADDRESS = `${STREET}, Navi Mumbai, Maharashtra 400709`;
 export const GOOGLE_PROFILE = "https://share.google/uam8NxEqb6fB6Bhy4";
 export const INSTAGRAM = "https://www.instagram.com/ezzyerp/";
 export const DIRECTIONS = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ADDRESS)}`;
-export const WA_NUMBER = "919527465086";
+export const WA_NUMBER = "918424034844";
 export const WA_TEXT = "Hi, I'm interested in Ezzy ERP. Please share a demo.";
 export const waLink = (text = WA_TEXT) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
 export const ORG_ID = `${SITE}/#organization`;
