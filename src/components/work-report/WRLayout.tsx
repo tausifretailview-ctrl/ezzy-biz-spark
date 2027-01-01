@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useWorkReportAuth } from "./WorkReportContext";
 import { useWorkReportUsers } from "@/hooks/useWorkReport";
-import { ClipboardList, BarChart3, Users, LogOut, FileSpreadsheet, FileText, Menu } from "lucide-react";
+import { ClipboardList, BarChart3, Users, LogOut, FileSpreadsheet, FileText, Menu, KeyRound } from "lucide-react";
+import WRPasswordModal from "./WRPasswordModal";
 import { useNavigate } from "react-router-dom";
 
 interface Props {
@@ -15,6 +16,7 @@ const WRLayout = ({ children, activeTab, onTabChange }: Props) => {
   const { user, isAdmin, logout } = useWorkReportAuth();
   const navigate = useNavigate();
   const [collapsed, setCollapsed] = useState(false);
+  const [passwordOpen, setPasswordOpen] = useState(false);
 
   const navItems = [
     { id: "dashboard", label: "Dashboard", icon: BarChart3 },
@@ -59,6 +61,10 @@ const WRLayout = ({ children, activeTab, onTabChange }: Props) => {
               <p className="text-[10px] font-mono" style={{ color: "#64748b" }}>{user?.userId} • {user?.role}</p>
             </div>
           )}
+          <Button size="sm" variant="ghost" onClick={() => setPasswordOpen(true)} aria-label="Change password" className="w-full justify-start text-white hover:bg-[#1a2336]">
+            <KeyRound className="w-4 h-4 mr-2" />
+            {!collapsed && "Change password"}
+          </Button>
           <Button size="sm" variant="ghost" onClick={() => { logout(); }} className="w-full justify-start text-red-400 hover:text-red-300 hover:bg-red-500/10">
             <LogOut className="w-4 h-4 mr-2" />
             {!collapsed && "Logout"}
@@ -68,6 +74,8 @@ const WRLayout = ({ children, activeTab, onTabChange }: Props) => {
           </Button>
         </div>
       </aside>
+
+      <WRPasswordModal open={passwordOpen} onOpenChange={setPasswordOpen} />
 
       {/* Main */}
       <main className="flex-1 overflow-auto">

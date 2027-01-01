@@ -24,6 +24,10 @@ const WRUserModal = ({ open, onOpenChange }: Props) => {
       toast.error("Name, User ID, and Password are required");
       return;
     }
+    if (form.password.length < 8) {
+      toast.error("Password must be at least 8 characters");
+      return;
+    }
     setLoading(true);
     try {
       await workReportCall("register", {
@@ -62,8 +66,8 @@ const WRUserModal = ({ open, onOpenChange }: Props) => {
               className="border-[#1f2f47] text-white font-mono placeholder:text-[#64748b]" style={{ background: "#1a2336" }} />
           </div>
           <div className="space-y-1">
-            <label className="text-xs" style={{ color: "#64748b" }}>Password</label>
-            <Input type="password" value={form.password} onChange={(e) => set("password", e.target.value)}
+            <label className="text-xs" style={{ color: "#64748b" }}>Password (at least 8 characters)</label>
+            <Input type="password" autoComplete="new-password" value={form.password} onChange={(e) => set("password", e.target.value)}
               className="border-[#1f2f47] text-white" style={{ background: "#1a2336" }} />
           </div>
           <div className="space-y-1">
