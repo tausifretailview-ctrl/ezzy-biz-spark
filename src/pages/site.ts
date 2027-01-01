@@ -2,6 +2,9 @@
  * landing page and the keyword pages under src/pages/seo/. */
 
 export const IMG = "/landing";
+// The number on the website since 2026-12-31 is the owner's own, 84240 34844, the same one the
+// reels and posters show. The office number is 95274 65086. Both are right (owner, 2026-12-26),
+// so a creative or an older page that shows the other one is not a mistake.
 export const PHONE = "+91 84240 34844";
 export const TEL = "tel:+918424034844";
 export const MAIL = "sales@ezzyerp.in";

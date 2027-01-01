@@ -1,8 +1,7 @@
 /* Short videos (reels) shown on the website.
  *
- * The files in public/landing are web copies: 720px wide, and cut before the reel's end card,
- * which carries an Instagram call to action and a phone number. The page around the video has
- * its own demo buttons, with the number from site.ts. */
+ * The files in public/landing are web copies of the reels as the owner made them: the whole
+ * reel, 720px wide, end card and phone number included. */
 
 import { IMG, ORG_ID, SITE } from "./site";
 
@@ -24,9 +23,9 @@ export const EWAY_BILL_REEL: ReelData = {
   file: `${IMG}/reel-eway-bill.mp4`,
   poster: `${IMG}/reel-eway-bill-poster.jpg`,
   title: "E-way bill straight from the sale bill in Ezzy ERP",
-  description: "A 30-second video: Ezzy ERP makes the e-way bill from the saved sale bill, with no portal login and nothing typed twice, then changes the vehicle, extends the validity, cancels and prints from the sales screen.",
+  description: "A 35-second video: Ezzy ERP makes the e-way bill from the saved sale bill, with no portal login and nothing typed twice, then changes the vehicle, extends the validity, cancels and prints from the sales screen.",
   alt: "Video thumbnail: an e-way bill marked Generated, made straight from the sale bill in Ezzy ERP",
-  seconds: 30,
+  seconds: 35,
   uploaded: "2026-12-25",
 };
 
