@@ -11,8 +11,16 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.2";
  * - "login" checks the password and returns a session token (HMAC-signed, 12 hours).
  * - Every other action needs that token, and the server decides from it what the
  *   person may do: employees see and edit only their own reports, admins see all,
- *   and only admins delete reports, add employees or change masters.
+ *   and only admins delete reports, add employees, reset passwords or change masters.
+ * - A session is checked against the account as it is now. Changing or resetting a
+ *   password ends every session signed with the old one, and a removed account or a
+ *   changed role takes effect at once.
+ * - "version" needs no login and says which build is deployed. Merging a change does
+ *   not deploy this function, so this is how a deploy is checked from outside.
  */
+
+/** Raise with every change to this file. */
+const VERSION = 3;
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -44,6 +52,13 @@ async function hashPassword(password: string): Promise<string> {
   return `pbkdf2$${PBKDF2_ITERATIONS}$${salt}$${await pbkdf2(password, salt, PBKDF2_ITERATIONS)}`;
 }
 
+/** Why a new password is not acceptable, or null when it is. */
+function passwordProblem(password: unknown): string | null {
+  if (typeof password !== "string" || password.length < 8) return "Password must be at least 8 characters";
+  if (password.length > 200) return "Password is too long";
+  return null;
+}
+
 function sameText(a: string, b: string): boolean {
   if (a.length !== b.length) return false;
   let diff = 0;
@@ -66,11 +81,17 @@ async function verifyPassword(password: string, stored: string): Promise<{ ok: b
 
 /* ---------- session tokens ---------- */
 
-type Session = { uid: string; name: string; role: string; exp: number };
+// `pv` marks the password the session was signed under (see passwordMark).
+type Session = { uid: string; name: string; role: string; pv: string; exp: number };
 
 async function hmacKey(): Promise<CryptoKey> {
   // The service role key never leaves the server, so it can sign the sessions too.
   return crypto.subtle.importKey("raw", enc.encode(Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
+}
+
+/** A short keyed fingerprint of a stored password hash. It says nothing about the password. */
+async function passwordMark(passwordHash: string): Promise<string> {
+  return hex(await crypto.subtle.sign("HMAC", await hmacKey(), enc.encode(`pv:${passwordHash}`))).slice(0, 16);
 }
 
 async function signSession(s: Omit<Session, "exp">): Promise<string> {
@@ -86,7 +107,7 @@ async function readSession(token: unknown): Promise<Session | null> {
   if (!sameText(sig, expected)) return null;
   try {
     const s = JSON.parse(fromB64url(payload)) as Session;
-    return s.exp > Date.now() ? s : null;
+    return typeof s.uid === "string" && typeof s.pv === "string" && s.exp > Date.now() ? s : null;
   } catch {
     return null;
   }
@@ -113,9 +134,11 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
   try {
-    const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
     const body = await req.json();
     const { action } = body;
+    if (action === "version") return json({ version: VERSION });
+
+    const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
     if (action === "login") {
       const { user_id, password } = body;
@@ -123,13 +146,26 @@ Deno.serve(async (req) => {
       const { data: user } = await db.from("work_report_users").select("*").eq("user_id", user_id).maybeSingle();
       const check = user ? await verifyPassword(password, user.password_hash) : { ok: false, legacy: false };
       if (!user || !check.ok) return json({ error: "Invalid User ID or Password" }, 401);
-      // Move old SHA-256 hashes to PBKDF2 as people log in.
-      if (check.legacy) await db.from("work_report_users").update({ password_hash: await hashPassword(password) }).eq("id", user.id);
-      const token = await signSession({ uid: user.user_id, name: user.name, role: user.role });
+      // Move old SHA-256 hashes to PBKDF2 as people log in. The session is signed under the hash that is stored.
+      let stored: string = user.password_hash;
+      if (check.legacy) {
+        const upgraded = await hashPassword(password);
+        const { error } = await db.from("work_report_users").update({ password_hash: upgraded }).eq("id", user.id);
+        if (!error) stored = upgraded;
+      }
+      const token = await signSession({ uid: user.user_id, name: user.name, role: user.role, pv: await passwordMark(stored) });
       return json({ user: { userId: user.user_id, name: user.name, role: user.role, department: user.department }, token });
     }
 
-    const session = await readSession(body.token);
+    // The token says who is asking; the account as it is now says what they may do.
+    const claimed = await readSession(body.token);
+    let session: Session | null = null;
+    if (claimed) {
+      const { data: account } = await db.from("work_report_users").select("user_id, name, role, password_hash").eq("user_id", claimed.uid).maybeSingle();
+      if (account && sameText(claimed.pv, await passwordMark(account.password_hash))) {
+        session = { ...claimed, name: account.name, role: account.role };
+      }
+    }
     const isAdmin = session?.role === "admin";
 
     if (action === "register") {
@@ -140,6 +176,8 @@ Deno.serve(async (req) => {
       }
       const { user_id, password, name, role, department } = body;
       if (!user_id || !password || !name) return json({ error: "User ID, name, and password are required" }, 400);
+      const problem = passwordProblem(password);
+      if (problem) return json({ error: problem }, 400);
       const { error } = await db.from("work_report_users").insert({
         user_id, name, password_hash: await hashPassword(password),
         role: role === "admin" ? "admin" : "employee", department: department || null,
@@ -192,6 +230,38 @@ Deno.serve(async (req) => {
         if (!isAdmin) return json({ error: "Only an admin can delete reports" }, 403);
         const { error } = await db.from("work_reports").delete().eq("id", body.id);
         if (error) throw error;
+        return json({ success: true });
+      }
+
+      case "change_password": {
+        // Your own password: the current one is asked again, so an unattended screen cannot change it.
+        const current = String(body.current_password ?? "");
+        const next = body.new_password;
+        const problem = passwordProblem(next);
+        if (problem) return json({ error: problem }, 400);
+        const { data: me } = await db.from("work_report_users").select("id, password_hash").eq("user_id", session.uid).maybeSingle();
+        if (!me || !(await verifyPassword(current, me.password_hash)).ok) return json({ error: "Current password is not correct" }, 403);
+        if (current === next) return json({ error: "Choose a password different from the current one" }, 400);
+        const hash = await hashPassword(next);
+        const { error } = await db.from("work_report_users").update({ password_hash: hash }).eq("id", me.id);
+        if (error) throw error;
+        // Every session signed under the old password has just ended; this person carries on with a new one.
+        const token = await signSession({ uid: session.uid, name: session.name, role: session.role, pv: await passwordMark(hash) });
+        return json({ success: true, token });
+      }
+
+      case "set_password": {
+        // An admin gives an employee a new password, for a forgotten or exposed one.
+        if (!isAdmin) return json({ error: "Only an admin can reset a password" }, 403);
+        const userId = String(body.user_id ?? "");
+        if (!userId) return json({ error: "User ID is required" }, 400);
+        if (userId === session.uid) return json({ error: "Use Change password for your own account" }, 400);
+        const problem = passwordProblem(body.new_password);
+        if (problem) return json({ error: problem }, 400);
+        const { data, error } = await db.from("work_report_users")
+          .update({ password_hash: await hashPassword(body.new_password) }).eq("user_id", userId).select("id");
+        if (error) throw error;
+        if (!data?.length) return json({ error: "Employee not found" }, 404);
         return json({ success: true });
       }
 

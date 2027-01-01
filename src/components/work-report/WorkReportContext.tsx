@@ -1,5 +1,6 @@
-import React, { createContext, useContext, useState, useCallback } from "react";
-import { setWorkReportToken } from "@/lib/workReportApi";
+import React, { createContext, useContext, useState, useCallback, useEffect } from "react";
+import { toast } from "sonner";
+import { onWorkReportSessionEnded, setWorkReportToken } from "@/lib/workReportApi";
 
 export interface WRUser {
   userId: string;
@@ -30,6 +31,15 @@ export const WorkReportProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     setUser(null);
   }, []);
   const isAdmin = user?.role === "admin";
+
+  // The server ended the session (12 hours are up, or the password was changed or reset).
+  useEffect(() => {
+    onWorkReportSessionEnded(() => {
+      setUser(null);
+      toast.info("Please log in again");
+    });
+    return () => onWorkReportSessionEnded(null);
+  }, []);
 
   return (
     <WorkReportContext.Provider value={{ user, login, logout, isAdmin }}>
